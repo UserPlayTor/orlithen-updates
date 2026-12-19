@@ -31,7 +31,7 @@ Apart from the websites you choose to visit, ORLITHEN only connects to the follo
 ## Websites you visit
 
 Like any browser, ORLITHEN loads the websites you open. Those websites receive the information every browser sends (such as your IP address and browser type) and may set cookies. Their own privacy policies apply.
-Like any browser, ORLITHEN loads the websites you open. Those websites receive the information every browser sends (such as your IP address and browser type) and may set cookies. Their own privacy policies apply. ORLITHEN blocks many ads and trackers by default to reduce this.
+Like any browser, ORLITHEN loads the websites you open. Those websites receive the information every browser sends (such as your IP address and browser type) and may set cookies. ORLITHEN blocks many ads and trackers by default to reduce this.
 
 ## Reporting a problem
 
