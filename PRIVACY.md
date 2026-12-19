@@ -30,4 +30,21 @@ Apart from the websites you choose to visit, ORLITHEN only connects to the follo
 
 ## Websites you visit
 
-Like any browser, ORLITHEN loads the websites you open. Those websites receive the information every browser sends (such as your IP address and browser type) and may set cookies. Their own privacy policies apply. ORLITHEN blocks
+Like any browser, ORLITHEN loads the websites you open. Those websites receive the information every browser sends (such as your IP address and browser type) and may set cookies. Their own privacy policies apply.
+Like any browser, ORLITHEN loads the websites you open. Those websites receive the information every browser sends (such as your IP address and browser type) and may set cookies. Their own privacy policies apply. ORLITHEN blocks many ads and trackers by default to reduce this.
+
+## Reporting a problem
+
+If you use **Report a site problem**, ORLITHEN opens a pre-filled issue page on GitHub in a tab. Nothing is sent unless you choose to submit it, and you can edit or remove anything before you do. Issues on GitHub are public.
+
+## Children
+
+ORLITHEN is a general-purpose browser and is not directed at children. ORLITHEN does not knowingly collect any personal information from anyone.
+
+## Changes
+
+If this policy changes, the updated version will be published at this address with a new date.
+
+## Contact
+
+Questions about this policy: open an issue at <https://github.com/UserPlayTor/orlithen-updates/issues>.
