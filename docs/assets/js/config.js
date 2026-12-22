@@ -22,7 +22,7 @@ window.ORLITHEN_CONFIG = {
     "https://github.com/UserPlayTor/orlithen-updates/releases/download/v0.4.0/orlithen-0.4.0-linux-x86_64.tar.gz",
 
   // Versions shown on the download cards (maintained by hand; "" hides them).
-  windowsVersion: "0.5.2",
+  windowsVersion: "0.5.3",
   androidVersion: "0.4.0",
   linuxVersion: "0.4.0",
 
