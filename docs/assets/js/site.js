@@ -4,19 +4,59 @@
   var C = window.ORLITHEN_CONFIG || {};
   var has = function (v) { return typeof v === "string" && v.trim() !== ""; };
 
-  // Links from the config: a filled value replaces the link; an empty one
-  // hides it, so the page never shows a link that goes nowhere.
-  document.querySelectorAll("[data-href]").forEach(function (a) {
-    var v = C[a.getAttribute("data-href")];
-    if (has(v)) { a.href = v; a.hidden = false; }
-    else { a.hidden = true; }
-  });
+  function showLinks() {
+    // Links from the config: a filled value replaces the link; an empty one
+    // hides it, so the page never shows a link that goes nowhere.
+    document.querySelectorAll("[data-href]").forEach(function (a) {
+      var v = C[a.getAttribute("data-href")];
+      if (has(v)) { a.href = v; a.hidden = false; }
+      else { a.hidden = true; }
+    });
 
-  // Version labels on the download cards.
-  document.querySelectorAll("[data-version]").forEach(function (el) {
-    var v = C[el.getAttribute("data-version")];
-    if (has(v)) { el.textContent = "· version " + v; } else { el.remove(); }
-  });
+    // Version labels on the download cards.
+    document.querySelectorAll("[data-version]").forEach(function (el) {
+      var v = C[el.getAttribute("data-version")];
+      el.textContent = has(v) ? "· version " + v : "";
+    });
+  }
+  showLinks();
+
+  // Newest versions, from the public releases on GitHub. Each system gets the
+  // newest release that has a file for it (not every release has them all).
+  // If GitHub does not answer, the values from the config stay.
+  var FILES = [
+    { name: /^OrlithenBrowser-win-Setup\.exe$/, version: "windowsVersion" },
+    { name: /^orlithen-.+-android\.apk$/, version: "androidVersion", url: "androidApkUrl" },
+    { name: /^orlithen_.+_amd64\.deb$/, version: "linuxVersion", url: "linuxDebUrl" },
+    { name: /^orlithen-.+-linux-x86_64\.tar\.gz$/, url: "linuxTarUrl" }
+  ];
+  function useReleases(releases) {
+    if (!Array.isArray(releases)) return;
+    var newest = releases.filter(function (r) {
+      return r && !r.draft && !r.prerelease && /^v\d+\.\d+\.\d+$/.test(r.tag_name) && Array.isArray(r.assets);
+    }).sort(function (a, b) {
+      var x = a.tag_name.slice(1).split("."), y = b.tag_name.slice(1).split(".");
+      return y[0] - x[0] || y[1] - x[1] || y[2] - x[2];
+    });
+    FILES.forEach(function (f) {
+      for (var i = 0; i < newest.length; i++) {
+        var file = newest[i].assets.filter(function (a) { return f.name.test(a.name); })[0];
+        // Only ever links into Orlithen's own releases.
+        if (!file || String(file.browser_download_url).indexOf(C.githubReleasesUrl + "/download/") !== 0) continue;
+        if (f.version) C[f.version] = newest[i].tag_name.slice(1);
+        if (f.url) C[f.url] = file.browser_download_url;
+        return;
+      }
+    });
+    showLinks();
+  }
+  var repo = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)$/.exec(C.githubRepoUrl || "");
+  if (C.autoUpdateDownloads && repo && window.fetch) {
+    fetch("https://api.github.com/repos/" + repo[1] + "/releases?per_page=30", { credentials: "omit", referrerPolicy: "no-referrer" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(useReleases)
+      .catch(function () { /* offline or blocked: keep the config's values */ });
+  }
 
   // Contact: email when configured, otherwise a GitHub issue (public).
   var issues = has(C.githubIssuesUrl) ? C.githubIssuesUrl.replace(/\/$/, "") + "/new" : "";

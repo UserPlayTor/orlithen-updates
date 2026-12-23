@@ -12,16 +12,18 @@ window.ORLITHEN_CONFIG = {
   // Windows installer from GitHub: always the newest release.
   windowsInstallerUrl:
     "https://github.com/UserPlayTor/orlithen-updates/releases/latest/download/OrlithenBrowser-win-Setup.exe",
-  // Android and Linux: newest builds are in release v0.4.0. When a newer
-  // Android/Linux build is released, update these four values.
+  // Android and Linux links, and the versions below, update by themselves:
+  // site.js asks GitHub for the newest release that has a file for each
+  // system. These values only show if GitHub cannot be reached.
+  autoUpdateDownloads: true,
   androidApkUrl:
     "https://github.com/UserPlayTor/orlithen-updates/releases/download/v0.4.0/orlithen-0.4.0-android.apk",
   linuxDebUrl:
-    "https://github.com/UserPlayTor/orlithen-updates/releases/download/v0.4.0/orlithen_0.4.0_amd64.deb",
+    "https://github.com/UserPlayTor/orlithen-updates/releases/download/v0.5.6/orlithen_0.5.6_amd64.deb",
   linuxTarUrl:
-    "https://github.com/UserPlayTor/orlithen-updates/releases/download/v0.4.0/orlithen-0.4.0-linux-x86_64.tar.gz",
+    "https://github.com/UserPlayTor/orlithen-updates/releases/download/v0.5.6/orlithen-0.5.6-linux-x86_64.tar.gz",
 
-  // Versions shown on the download cards (maintained by hand; "" hides them).
+  // Versions shown on the download cards ("" hides them until GitHub answers).
   windowsVersion: "0.5.6",
   androidVersion: "0.4.0",
   linuxVersion: "0.5.6",
