@@ -2,7 +2,7 @@
 
 *A browser beyond the ordinary.*
 
-**[Official website](YOUR-WEBSITE-LINK)** · **[ORLITHEN on the Microsoft Store](YOUR-STORE-LINK)** · [ORLITHEN browser](https://github.com/UserPlayTor/orlithen-updates) · [Orlithen Connect](https://github.com/UserPlayTor/Orlithen-Connect)
+**[Official website](https://userplaytor.github.io/orlithen-updates/)** · **[ORLITHEN on the Microsoft Store](https://apps.microsoft.com/detail/9ndrv0w99c2n)** · [ORLITHEN browser](https://github.com/UserPlayTor/orlithen-updates) · [Orlithen Connect](https://github.com/UserPlayTor/Orlithen-Connect)
 
 This repository hosts **compiled releases and update metadata only** for the
 ORLITHEN browser for Windows. The source code is kept elsewhere and is not
